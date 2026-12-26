@@ -16,6 +16,34 @@ Xposed module that renders download progress as an animated ring around the came
   <img src=".github/assets/demo-pop.gif" alt="Download progress animation" width="320" />
 </div>
 
+<!-- notch-line-support -->
+## Supported camera types
+
+This fork supports two display styles. Pick one in **Appearance → Calibrate ring → Notch line mode**.
+
+| Display | Example | Mode | Behaviour |
+|---|---|---|---|
+| Circular punch-hole camera | the screenshots below | **Off** | Original ring around the camera, shown only while a download runs |
+| Waterdrop notch (OPPO A18 and similar) | ![OPPO A18 waterdrop notch](nonpunch.png) | **On** | Always-visible line along the top edge that curves around the notch |
+
+### Notch line mode (waterdrop displays)
+
+- Always-on line that runs straight along the top, dips around the waterdrop, and runs straight again
+- Download progress fills along the line
+- **Sweep animation**: a moving highlight travels along the filled part, with adjustable color and speed (0.25x to 4x), enabled by default
+- **Left and right corner sliders**: width and height of each corner, adjusted independently
+- **Width and height scale** and **position offset** to match your own screen
+- Hides automatically in landscape or tilted orientation and resumes when the screen is upright again
+
+### Quick setup for a waterdrop notch
+
+1. Enable the module in LSPosed with **System UI** in scope
+2. Open **Calibrate ring** and turn **Notch line mode** on
+3. Adjust width, height and corners until the line follows your notch
+4. Pick the progress and sweep colors under **Appearance → Colors**
+
+Credit: based on [hxreborn/punch-hole-download-progress](https://github.com/hxreborn/punch-hole-download-progress).
+
 ## Features
 
 - Progress ring around the camera cutout (via native `DisplayCutout` API) with per-state color, thickness, opacity, and direction (active/completed/failed)
