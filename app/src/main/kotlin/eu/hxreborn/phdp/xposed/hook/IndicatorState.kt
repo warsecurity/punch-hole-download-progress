@@ -285,6 +285,34 @@ object IndicatorState {
         private set
 
     @Volatile
+    var sweepEnabled = Prefs.sweepEnabled.default
+        private set
+
+    @Volatile
+    var sweepColor = Prefs.sweepColor.default
+        private set
+
+    @Volatile
+    var sweepSpeed = Prefs.sweepSpeed.default
+        private set
+
+    @Volatile
+    var cornerLeftW = Prefs.cornerLeftW.default
+        private set
+
+    @Volatile
+    var cornerLeftH = Prefs.cornerLeftH.default
+        private set
+
+    @Volatile
+    var cornerRightW = Prefs.cornerRightW.default
+        private set
+
+    @Volatile
+    var cornerRightH = Prefs.cornerRightH.default
+        private set
+
+    @Volatile
     var strokeCapStyle = Prefs.strokeCapStyle.default
         private set
 
@@ -1113,6 +1141,34 @@ object IndicatorState {
                     pathMode = Prefs.pathMode.read(prefs)
                 }
 
+                Prefs.sweepEnabled.key -> {
+                    sweepEnabled = Prefs.sweepEnabled.read(prefs)
+                }
+
+                Prefs.sweepColor.key -> {
+                    sweepColor = Prefs.sweepColor.read(prefs)
+                }
+
+                Prefs.sweepSpeed.key -> {
+                    sweepSpeed = Prefs.sweepSpeed.read(prefs)
+                }
+
+                Prefs.cornerLeftW.key -> {
+                    cornerLeftW = Prefs.cornerLeftW.read(prefs)
+                }
+
+                Prefs.cornerLeftH.key -> {
+                    cornerLeftH = Prefs.cornerLeftH.read(prefs)
+                }
+
+                Prefs.cornerRightW.key -> {
+                    cornerRightW = Prefs.cornerRightW.read(prefs)
+                }
+
+                Prefs.cornerRightH.key -> {
+                    cornerRightH = Prefs.cornerRightH.read(prefs)
+                }
+
                 Prefs.strokeCapStyle.key -> {
                     strokeCapStyle = Prefs.strokeCapStyle.read(prefs)
                 }
@@ -1380,6 +1436,13 @@ object IndicatorState {
                 ringScales = Prefs.ringScales.read(prefs)
                 ringOffsets = Prefs.ringOffsets.read(prefs)
                 pathMode = Prefs.pathMode.read(prefs)
+                cornerLeftW = Prefs.cornerLeftW.read(prefs)
+                cornerLeftH = Prefs.cornerLeftH.read(prefs)
+                cornerRightW = Prefs.cornerRightW.read(prefs)
+                cornerRightH = Prefs.cornerRightH.read(prefs)
+                sweepEnabled = Prefs.sweepEnabled.read(prefs)
+                sweepColor = Prefs.sweepColor.read(prefs)
+                sweepSpeed = Prefs.sweepSpeed.read(prefs)
                 strokeCapStyle = Prefs.strokeCapStyle.read(prefs)
                 backgroundRingEnabled = Prefs.backgroundRingEnabled.read(prefs)
                 backgroundRingColor = Prefs.backgroundRingColor.read(prefs)

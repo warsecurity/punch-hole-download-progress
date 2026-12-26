@@ -165,8 +165,8 @@
     <string name="pref_ring_scale_x_title">Width scale</string>
     <string name="pref_ring_scale_y_title">Height scale</string>
     <string name="group_advanced">Advanced</string>
-    <string name="pref_path_mode_title">Path mode</string>
-    <string name="pref_path_mode_summary">Draw a capsule instead of a circle, for pill-shaped cutouts</string>
+    <string name="pref_path_mode_title">Notch line mode (waterdrop)</string>
+    <string name="pref_path_mode_summary">On: always-visible line following the top edge and waterdrop notch. Off: classic ring around a circular camera</string>
 
     <!-- Design: Calibration -->
     <string name="pref_calibrate_ring_title">Calibrate ring</string>
@@ -555,4 +555,15 @@
         <item>light</item>
         <item>dark</item>
     </string-array>
+    <string name="group_corners">Corners (notch line mode)</string>
+    <string name="pref_corner_left_w_title">Left corner width</string>
+    <string name="pref_corner_left_h_title">Left corner height</string>
+    <string name="pref_corner_right_w_title">Right corner width</string>
+    <string name="pref_corner_right_h_title">Right corner height</string>
+    <string name="pref_sweep_title">Sweep animation</string>
+    <string name="pref_sweep_summary">Moving highlight along the progress line (notch line mode)</string>
+    <string name="pref_sweep_color_title">Sweep color</string>
+    <string name="pref_sweep_color_summary">Color of the moving highlight</string>
+    <string name="pref_sweep_speed_title">Sweep speed</string>
+    <string name="pref_sweep_speed_summary">How fast the highlight travels (1x is default, up to 4x)</string>
 </resources>

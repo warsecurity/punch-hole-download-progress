@@ -203,6 +203,41 @@ fun AppearanceScreen(
                                 }
                                 add {
                                     TogglePreferenceWithIcon(
+                                        value = prefsState.sweepEnabled,
+                                        onValueChange = { viewModel.savePref(Prefs.sweepEnabled, it) },
+                                        icon = { Icon(Icons.Outlined.Flare, contentDescription = null) },
+                                        title = { Text(stringResource(R.string.pref_sweep_title)) },
+                                        summary = { Text(stringResource(R.string.pref_sweep_summary)) },
+                                    )
+                                }
+                                if (prefsState.sweepEnabled) {
+                                    add {
+                                        ColorPreference(
+                                            value = prefsState.sweepColor,
+                                            onValueChange = { viewModel.savePref(Prefs.sweepColor, it) },
+                                            icon = { Icon(Icons.Outlined.BrightnessHigh, contentDescription = null) },
+                                            title = { Text(stringResource(R.string.pref_sweep_color_title)) },
+                                            summary = { Text(stringResource(R.string.pref_sweep_color_summary)) },
+                                        )
+                                    }
+                                }
+                                if (prefsState.sweepEnabled) {
+                                    add {
+                                        SliderPreferenceWithReset(
+                                            value = prefsState.sweepSpeed,
+                                            onValueChange = { viewModel.savePref(Prefs.sweepSpeed, it) },
+                                            icon = { Icon(Icons.Outlined.Speed, contentDescription = null) },
+                                            title = { Text(stringResource(R.string.pref_sweep_speed_title)) },
+                                            summary = { Text(stringResource(R.string.pref_sweep_speed_summary)) },
+                                            valueRange = Prefs.sweepSpeed.range!!,
+                                            defaultValue = Prefs.sweepSpeed.default,
+                                            onReset = { viewModel.savePref(Prefs.sweepSpeed, Prefs.sweepSpeed.default) },
+                                            valueText = { Text("%.2fx".format(it)) },
+                                        )
+                                    }
+                                }
+                                add {
+                                    TogglePreferenceWithIcon(
                                         value = prefsState.gradientEnabled,
                                         onValueChange = {
                                             viewModel.savePref(Prefs.gradientEnabled, it)

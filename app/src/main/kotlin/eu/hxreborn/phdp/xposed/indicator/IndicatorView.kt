@@ -23,10 +23,12 @@ import android.hardware.SensorManager
 import android.os.Build
 import android.text.TextPaint
 import android.view.DisplayCutout
+import android.view.RoundedCorner
 import android.view.Surface
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowManager
+import android.view.animation.AccelerateDecelerateInterpolator
 import androidx.annotation.RequiresApi
 import androidx.core.graphics.withSave
 import eu.hxreborn.phdp.prefs.FoldPostureResolver
@@ -49,6 +51,7 @@ class IndicatorView(
     context: Context,
 ) : View(context) {
     private var cutoutPath: Path? = null
+    private var topCornerRadius = 0f
     private val scaledPath = Path()
     private val scaleMatrix = Matrix()
     private val pathBounds = RectF()
@@ -74,6 +77,36 @@ class IndicatorView(
     private val burnInHideRunnable = Runnable { invalidate() }
     private var smoothProgress: Float = 0f
     private var progressAnim: ValueAnimator? = null
+    private var sweepPhase = 0f
+    private var sweepAnim: ValueAnimator? = null
+
+    private fun sweepDurationMs(): Long =
+        (1800f / IndicatorState.sweepSpeed.coerceIn(0.25f, 4f)).toLong()
+
+    private fun ensureSweepAnimator() {
+        if (!ValueAnimator.areAnimatorsEnabled()) return
+        sweepAnim?.let {
+            val d = sweepDurationMs()
+            if (it.duration != d) it.duration = d
+            return
+        }
+        sweepAnim =
+            ValueAnimator.ofFloat(0f, 1f).apply {
+                duration = sweepDurationMs()
+                repeatCount = ValueAnimator.INFINITE
+                interpolator = AccelerateDecelerateInterpolator()
+                addUpdateListener {
+                    sweepPhase = it.animatedValue as Float
+                    invalidate()
+                }
+                start()
+            }
+    }
+
+    private fun stopSweepAnimator() {
+        sweepAnim?.cancel()
+        sweepAnim = null
+    }
 
     fun touchActivity() {
         lastActivityTime = System.currentTimeMillis()
@@ -558,6 +591,42 @@ class IndicatorView(
 
     private fun updateRenderer() {
         renderer = if (IndicatorState.pathMode) PathRingRenderer() else ArcRingRenderer()
+        pushContour()
+    }
+
+    private fun pushContour() {
+        val r = renderer as? PathRingRenderer ?: return
+        val cut = cutoutPath ?: return
+        val w = if (width > 0) width.toFloat() else resources.displayMetrics.widthPixels.toFloat()
+        val off = IndicatorState.ringOffsets.forCurrent()
+        val sc = IndicatorState.ringScales[foldSlot]
+        val inset = IndicatorState.strokeWidth * density / 2f
+        r.setCustomPath(
+            ContourPath.build(
+                cut,
+                w,
+                topCornerRadius,
+                inset,
+                sc.x,
+                sc.y,
+                off.x,
+                off.y,
+                IndicatorState.cornerLeftW * density,
+                IndicatorState.cornerLeftH * density,
+                IndicatorState.cornerRightW * density,
+                IndicatorState.cornerRightH * density,
+            ),
+        )
+    }
+
+    override fun onSizeChanged(
+        w: Int,
+        h: Int,
+        oldw: Int,
+        oldh: Int,
+    ) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        pushContour()
     }
 
     private fun recalculateScaledPath() {
@@ -595,6 +664,7 @@ class IndicatorView(
         animator.cancelAll()
         progressAnim?.cancel()
         progressAnim = null
+        stopSweepAnimator()
         pendingFinishRunnable?.let { removeCallbacks(it) }
         pendingFinishRunnable = null
         removeCallbacks(burnInHideRunnable)
@@ -643,6 +713,14 @@ class IndicatorView(
             displayCutout?.cutoutPath?.also { log("Cutout source: native") }
                 ?: buildFallbackPath(displayCutout) ?: buildMockCutoutPath()
 
+        topCornerRadius =
+            if (Build.VERSION.SDK_INT >= 31) {
+                insets.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius?.toFloat() ?: 0f
+            } else {
+                0f
+            }
+        pushContour()
+
         cutoutPath?.let { path ->
             path.computeBounds(pathBounds, true)
             log(
@@ -659,6 +737,7 @@ class IndicatorView(
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         refreshFoldSlot()
+        invalidate()
     }
 
     private fun registerHingeListener() {
@@ -749,6 +828,13 @@ class IndicatorView(
         }
 
         if (!IndicatorState.enabled) return
+        // Notch line mode is portrait-only: hide and stop while rotated or tilted
+        if (IndicatorState.pathMode &&
+            (display?.rotation ?: Surface.ROTATION_0) != Surface.ROTATION_0
+        ) {
+            stopSweepAnimator()
+            return
+        }
         if (isPowerSaveActive && IndicatorState.powerSaverMode == "disable") return
 
         if (IndicatorState.duoStatusBarMode && !animator.isGeometryPreviewActive) {
@@ -788,7 +874,8 @@ class IndicatorView(
             }
         updateHdrWindow(IndicatorState.hdrEnabled && shouldDraw)
         if (!shouldDraw) {
-            if (drawCount == 1) log("IndicatorView: not drawing (disabled or no visibility)")
+            stopSweepAnimator()
+            drawIdleLine(canvas)
             return
         }
 
@@ -837,6 +924,19 @@ class IndicatorView(
                         enabled = IndicatorState.gradientEnabled,
                     )
                 renderer.drawProgress(this, fraction, IndicatorState.clockwise, animatedPaint)
+                if (IndicatorState.pathMode && IndicatorState.sweepEnabled) {
+                    (renderer as? PathRingRenderer)?.drawSweep(
+                        this,
+                        fraction,
+                        sweepPhase,
+                        IndicatorState.clockwise,
+                        IndicatorState.sweepColor,
+                        animatedPaint,
+                    )
+                    ensureSweepAnimator()
+                } else {
+                    stopSweepAnimator()
+                }
 
                 val showLabels = effectiveProgress in 1..99 || animator.isGeometryPreviewActive
                 if (showLabels) {
@@ -884,6 +984,14 @@ class IndicatorView(
         if (drawCount == 1) {
             log("First draw: ring rendered (appVisible=$appVisible, progress=$progress)")
         }
+    }
+
+    private fun drawIdleLine(canvas: Canvas) {
+        if (!IndicatorState.pathMode) return
+        scaledPath.computeBounds(arcBounds, true)
+        arcBounds.applyCalibration()
+        renderer.updateBounds(arcBounds)
+        renderer.drawFullRing(canvas, backgroundRingPaint)
     }
 
     private fun drawFinishAnimation(canvas: Canvas) {

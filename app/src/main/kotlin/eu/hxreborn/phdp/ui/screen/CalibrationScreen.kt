@@ -209,6 +209,75 @@ fun CalibrationScreen(
                 }
 
                 preferenceCategory(
+                    key = "calibration_corners_header",
+                    title = { Text(stringResource(R.string.group_corners)) },
+                )
+
+                item(key = "calibration_corners_section") {
+                    SectionCard(
+                        items =
+                            listOf(
+                                {
+                                    SliderPreferenceWithStepper(
+                                        value = prefsState.cornerLeftW,
+                                        onValueChange = { viewModel.savePref(Prefs.cornerLeftW, it) },
+                                        title = { Text(stringResource(R.string.pref_corner_left_w_title)) },
+                                        valueRange = Prefs.cornerLeftW.range!!,
+                                        defaultValue = Prefs.cornerLeftW.default,
+                                        onReset = { viewModel.savePref(Prefs.cornerLeftW, Prefs.cornerLeftW.default) },
+                                        stepSize = 1f,
+                                        decimalPlaces = 0,
+                                        suffix = "dp",
+                                        enabled = prefsState.pathMode,
+                                    )
+                                },
+                                {
+                                    SliderPreferenceWithStepper(
+                                        value = prefsState.cornerLeftH,
+                                        onValueChange = { viewModel.savePref(Prefs.cornerLeftH, it) },
+                                        title = { Text(stringResource(R.string.pref_corner_left_h_title)) },
+                                        valueRange = Prefs.cornerLeftH.range!!,
+                                        defaultValue = Prefs.cornerLeftH.default,
+                                        onReset = { viewModel.savePref(Prefs.cornerLeftH, Prefs.cornerLeftH.default) },
+                                        stepSize = 1f,
+                                        decimalPlaces = 0,
+                                        suffix = "dp",
+                                        enabled = prefsState.pathMode,
+                                    )
+                                },
+                                {
+                                    SliderPreferenceWithStepper(
+                                        value = prefsState.cornerRightW,
+                                        onValueChange = { viewModel.savePref(Prefs.cornerRightW, it) },
+                                        title = { Text(stringResource(R.string.pref_corner_right_w_title)) },
+                                        valueRange = Prefs.cornerRightW.range!!,
+                                        defaultValue = Prefs.cornerRightW.default,
+                                        onReset = { viewModel.savePref(Prefs.cornerRightW, Prefs.cornerRightW.default) },
+                                        stepSize = 1f,
+                                        decimalPlaces = 0,
+                                        suffix = "dp",
+                                        enabled = prefsState.pathMode,
+                                    )
+                                },
+                                {
+                                    SliderPreferenceWithStepper(
+                                        value = prefsState.cornerRightH,
+                                        onValueChange = { viewModel.savePref(Prefs.cornerRightH, it) },
+                                        title = { Text(stringResource(R.string.pref_corner_right_h_title)) },
+                                        valueRange = Prefs.cornerRightH.range!!,
+                                        defaultValue = Prefs.cornerRightH.default,
+                                        onReset = { viewModel.savePref(Prefs.cornerRightH, Prefs.cornerRightH.default) },
+                                        stepSize = 1f,
+                                        decimalPlaces = 0,
+                                        suffix = "dp",
+                                        enabled = prefsState.pathMode,
+                                    )
+                                },
+                            ),
+                    )
+                }
+
+                preferenceCategory(
                     key = "calibration_advanced_header",
                     title = { Text(stringResource(R.string.group_advanced)) },
                 )

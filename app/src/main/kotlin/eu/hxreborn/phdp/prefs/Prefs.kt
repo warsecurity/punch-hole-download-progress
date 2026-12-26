@@ -87,6 +87,13 @@ object Prefs {
     val ringOffsetX = FloatPref("ring_offset_x", 0f, -500f..500f)
     val ringOffsetY = FloatPref("ring_offset_y", 0f, -500f..500f)
     val pathMode = BoolPref("path_mode", false)
+    val sweepEnabled = BoolPref("sweep_enabled", true)
+    val sweepColor = IntPref("sweep_color", MaterialPalette.White)
+    val sweepSpeed = FloatPref("sweep_speed", 1f, 0.25f..4f)
+    val cornerLeftW = FloatPref("corner_left_w", 0f, 0f..80f)
+    val cornerLeftH = FloatPref("corner_left_h", 0f, 0f..80f)
+    val cornerRightW = FloatPref("corner_right_w", 0f, 0f..80f)
+    val cornerRightH = FloatPref("corner_right_h", 0f, 0f..80f)
 
     // Animation
     val progressEasing =
@@ -311,6 +318,13 @@ object Prefs {
             ringOffsetY,
             ringOffsets,
             pathMode,
+            sweepEnabled,
+            sweepColor,
+            sweepSpeed,
+            cornerLeftW,
+            cornerLeftH,
+            cornerRightW,
+            cornerRightH,
             progressEasing,
             finishStyle,
             finishHoldMs,
@@ -420,6 +434,13 @@ object Prefs {
             ringScales.key,
             ringOffsets.key,
             pathMode.key,
+            sweepEnabled.key,
+            sweepColor.key,
+            sweepSpeed.key,
+            cornerLeftW.key,
+            cornerLeftH.key,
+            cornerRightW.key,
+            cornerRightH.key,
             percentTextPosition.key,
             percentTextOffsets.key,
             percentTextSize.key,

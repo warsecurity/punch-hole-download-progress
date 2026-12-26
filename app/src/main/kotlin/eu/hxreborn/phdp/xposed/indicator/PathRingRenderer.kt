@@ -13,8 +13,20 @@ class PathRingRenderer : RingRenderer {
     private var ringLength = 0f
     private val lastBounds = RectF()
     private val highlightPaint = Paint()
+    private var customPath: Path? = null
+
+    fun setCustomPath(path: Path?) {
+        customPath = path
+        lastBounds.setEmpty()
+        if (path != null) {
+            ringPath.set(path)
+            ringMeasure.setPath(ringPath, false)
+            ringLength = ringMeasure.length
+        }
+    }
 
     override fun updateBounds(bounds: RectF) {
+        if (customPath != null) return
         if (bounds == lastBounds) return
         lastBounds.set(bounds)
         buildCapsulePath(bounds)
@@ -86,6 +98,42 @@ class PathRingRenderer : RingRenderer {
         }
 
         ringPath.close()
+    }
+
+    private val sweepPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+
+    fun drawSweep(
+        canvas: Canvas,
+        fillFraction: Float,
+        phase: Float,
+        clockwise: Boolean,
+        color: Int,
+        base: Paint,
+    ) {
+        if (ringLength == 0f) return
+        val fillLen = fillFraction.coerceIn(0f, 1f) * ringLength
+        if (fillLen <= 0f) return
+        val sweepLen = ringLength * 0.18f
+        val tail = phase * (fillLen + sweepLen) - sweepLen
+        val baseAlpha = base.alpha / 255f
+        val n = 14
+        sweepPaint.strokeWidth = base.strokeWidth
+        sweepPaint.strokeCap = Paint.Cap.BUTT
+        sweepPaint.color = color
+        for (i in 0 until n) {
+            val s0 = (tail + sweepLen * i / n).coerceIn(0f, fillLen)
+            val s1 = (tail + sweepLen * (i + 1) / n).coerceIn(0f, fillLen)
+            if (s1 - s0 < 0.5f) continue
+            val env = kotlin.math.sin(Math.PI * (i + 0.5) / n).toFloat()
+            sweepPaint.alpha = ((color ushr 24) * env * baseAlpha).toInt().coerceIn(0, 255)
+            segment.reset()
+            if (clockwise) {
+                ringMeasure.getSegment(s0, s1, segment, true)
+            } else {
+                ringMeasure.getSegment(ringLength - s1, ringLength - s0, segment, true)
+            }
+            canvas.drawPath(segment, sweepPaint)
+        }
     }
 
     override fun drawFullRing(
