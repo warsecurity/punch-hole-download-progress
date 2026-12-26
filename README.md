@@ -17,30 +17,49 @@ Xposed module that renders download progress as an animated ring around the came
 </div>
 
 <!-- notch-line-support -->
-## Supported camera types
+## Display styles
 
-This fork supports two display styles. Pick one in **Appearance → Calibrate ring → Notch line mode**.
+Switch between them with **Calibrate ring → Notch line mode**.
 
-| Display | Example | Mode | Behaviour |
-|---|---|---|---|
-| Circular punch-hole camera | the screenshots obove | **Off** | Original ring around the camera, shown only while a download runs |
-| Waterdrop notch line | ![OPPO A18 waterdrop notch](nonpunch.png) | **On** | Always-visible line along the top edge that curves around the notch |
+### Circular punch-hole camera (mode off)
 
-### Notch line mode (waterdrop displays)
+The original ring around the camera, shown while a download runs.
 
-- Always-on line that runs straight along the top, dips around the waterdrop, and runs straight again
+### Waterdrop notch (mode on)
+
+A line along the top edge that curves around the notch.
+
+<div align="center">
+  <img src="nonpunch.png" alt="Notch line on an OPPO A18" width="320" />
+</div>
+
 - Download progress fills along the line
-- **Sweep animation**: a moving highlight travels along the filled part, with adjustable color and speed (0.25x to 4x), enabled by default
-- **Left and right corner sliders**: width and height of each corner, adjusted independently
-- **Width and height scale** and **position offset** to match your own screen
-- Hides automatically in landscape or tilted orientation and resumes when the screen is upright again
+- A sweep highlight with adjustable color and speed (0.25x to 4x)
+- Notification animation: 3 sweeps in random preset colors when a notification arrives
+- Adjustable width, height, position and corners
+- Hides in landscape
 
-### Quick setup for a waterdrop notch
+**Setup:** enable the module in LSPosed with **System UI** in scope, turn on **Notch line mode**, then adjust the sliders until the line follows your notch.
 
-1. Enable the module in LSPosed with **System UI** in scope
-2. Open **Calibrate ring** and turn **Notch line mode** on
-3. Adjust width, height and corners until the line follows your notch
-4. Pick the progress and sweep colors under **Appearance → Colors**
+## CPU graph (experimental)
+
+A live CPU usage graph on a thin vertical line at the left or right edge of the screen, filling from bottom to top. Portrait only.
+
+- Green: 0–30%
+- Blue: 31–60%
+- Orange: 61–85%
+- Red: 86–100%
+
+Speed modes: **Fast** (0.5s), **Balanced** (1s) and **Saver** (2s). Side, length, thickness and distance from the bottom are adjustable.
+
+**Setup** (needs KernelSU or Magisk):
+
+1. Open **Calibrate ring → CPU graph (experimental)**
+2. Tap **Export module** to save `cpu-graph.zip` to Downloads
+3. Install the zip in KernelSU or Magisk, then reboot
+4. Allow root for the app and turn **Show CPU graph** on
+
+The screen shows the status of root access and the module.
 
 Credit: based on [hxreborn/punch-hole-download-progress](https://github.com/hxreborn/punch-hole-download-progress).
 
@@ -60,7 +79,7 @@ Credit: based on [hxreborn/punch-hole-download-progress](https://github.com/hxre
 
 - Android 9+ (API 28)
 - An Xposed manager with libxposed API 101 support, such as Vector 2.1 or newer (API 102, from Vector 2.2, adds hot reload)
-- Root optional (only needed for `Restart SystemUI`)
+- Root optional (needed for `Restart SystemUI` and the CPU graph)
 
 ## Installation
 
