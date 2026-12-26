@@ -24,7 +24,7 @@ This fork supports two display styles. Pick one in **Appearance → Calibrate ri
 | Display | Example | Mode | Behaviour |
 |---|---|---|---|
 | Circular punch-hole camera | the screenshots obove | **Off** | Original ring around the camera, shown only while a download runs |
-| Waterdrop notch (OPPO A18 and similar) | ![OPPO A18 waterdrop notch](nonpunch.png) | **On** | Always-visible line along the top edge that curves around the notch |
+| Waterdrop notch line | ![OPPO A18 waterdrop notch](nonpunch.png) | **On** | Always-visible line along the top edge that curves around the notch |
 
 ### Notch line mode (waterdrop displays)
 
