@@ -566,4 +566,12 @@
     <string name="pref_sweep_color_summary">Color of the moving highlight</string>
     <string name="pref_sweep_speed_title">Sweep speed</string>
     <string name="pref_sweep_speed_summary">How fast the highlight travels (1x is default, up to 4x)</string>
+    <string name="group_cpu">CPU graph (experimental)</string>
+    <string name="pref_cpu_enabled_title">Show CPU graph</string>
+    <string name="pref_cpu_enabled_summary">Needs the CPU graph module for KernelSU or Magisk</string>
+    <string name="pref_cpu_left_title">Left side</string>
+    <string name="pref_cpu_left_summary">Off: right side. On: left side</string>
+    <string name="pref_cpu_length_title">CPU line length</string>
+    <string name="pref_cpu_width_title">CPU line thickness</string>
+    <string name="pref_cpu_bottom_title">CPU line distance from bottom</string>
 </resources>

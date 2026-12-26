@@ -589,6 +589,8 @@ class IndicatorView(
         }
     }
 
+    private var cpuLine: CpuLineView? = null
+
     private fun updateRenderer() {
         renderer = if (IndicatorState.pathMode) PathRingRenderer() else ArcRingRenderer()
         pushContour()
@@ -645,6 +647,7 @@ class IndicatorView(
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
+        cpuLine = CpuLineView.attach(this)
         log("IndicatorView: onAttachedToWindow()")
         IndicatorState.onHdrConfigChanged = { postInvalidate() }
         refreshFoldSlot()
@@ -659,6 +662,7 @@ class IndicatorView(
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
+        cpuLine?.remove()
         log("IndicatorView: onDetachedFromWindow()")
         unregisterHingeListener()
         animator.cancelAll()

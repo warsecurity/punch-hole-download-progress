@@ -94,6 +94,12 @@ object Prefs {
     val cornerLeftH = FloatPref("corner_left_h", 0f, 0f..80f)
     val cornerRightW = FloatPref("corner_right_w", 0f, 0f..80f)
     val cornerRightH = FloatPref("corner_right_h", 0f, 0f..80f)
+    val cpuEnabled = BoolPref("cpu_enabled", false)
+    val cpuLeft = BoolPref("cpu_left", false)
+    val cpuSpeed = IntPref("cpu_speed", 1, 0..2)
+    val cpuLength = FloatPref("cpu_length", 250f, 50f..700f)
+    val cpuWidth = FloatPref("cpu_width", 4f, 2f..20f)
+    val cpuBottom = FloatPref("cpu_bottom", 60f, 0f..600f)
 
     // Animation
     val progressEasing =
@@ -325,6 +331,12 @@ object Prefs {
             cornerLeftH,
             cornerRightW,
             cornerRightH,
+            cpuEnabled,
+            cpuLeft,
+            cpuSpeed,
+            cpuLength,
+            cpuWidth,
+            cpuBottom,
             progressEasing,
             finishStyle,
             finishHoldMs,
@@ -441,6 +453,12 @@ object Prefs {
             cornerLeftH.key,
             cornerRightW.key,
             cornerRightH.key,
+            cpuEnabled.key,
+            cpuLeft.key,
+            cpuSpeed.key,
+            cpuLength.key,
+            cpuWidth.key,
+            cpuBottom.key,
             percentTextPosition.key,
             percentTextOffsets.key,
             percentTextSize.key,

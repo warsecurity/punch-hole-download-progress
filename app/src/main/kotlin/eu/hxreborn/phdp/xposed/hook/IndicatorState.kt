@@ -313,6 +313,30 @@ object IndicatorState {
         private set
 
     @Volatile
+    var cpuEnabled = Prefs.cpuEnabled.default
+        private set
+
+    @Volatile
+    var cpuLeft = Prefs.cpuLeft.default
+        private set
+
+    @Volatile
+    var cpuSpeed = Prefs.cpuSpeed.default
+        private set
+
+    @Volatile
+    var cpuLength = Prefs.cpuLength.default
+        private set
+
+    @Volatile
+    var cpuWidth = Prefs.cpuWidth.default
+        private set
+
+    @Volatile
+    var cpuBottom = Prefs.cpuBottom.default
+        private set
+
+    @Volatile
     var strokeCapStyle = Prefs.strokeCapStyle.default
         private set
 
@@ -1165,6 +1189,30 @@ object IndicatorState {
                     cornerRightW = Prefs.cornerRightW.read(prefs)
                 }
 
+                Prefs.cpuEnabled.key -> {
+                    cpuEnabled = Prefs.cpuEnabled.read(prefs)
+                }
+
+                Prefs.cpuSpeed.key -> {
+                    cpuSpeed = Prefs.cpuSpeed.read(prefs)
+                }
+
+                Prefs.cpuLeft.key -> {
+                    cpuLeft = Prefs.cpuLeft.read(prefs)
+                }
+
+                Prefs.cpuLength.key -> {
+                    cpuLength = Prefs.cpuLength.read(prefs)
+                }
+
+                Prefs.cpuWidth.key -> {
+                    cpuWidth = Prefs.cpuWidth.read(prefs)
+                }
+
+                Prefs.cpuBottom.key -> {
+                    cpuBottom = Prefs.cpuBottom.read(prefs)
+                }
+
                 Prefs.cornerRightH.key -> {
                     cornerRightH = Prefs.cornerRightH.read(prefs)
                 }
@@ -1440,6 +1488,12 @@ object IndicatorState {
                 cornerLeftH = Prefs.cornerLeftH.read(prefs)
                 cornerRightW = Prefs.cornerRightW.read(prefs)
                 cornerRightH = Prefs.cornerRightH.read(prefs)
+                cpuEnabled = Prefs.cpuEnabled.read(prefs)
+                cpuLeft = Prefs.cpuLeft.read(prefs)
+                cpuSpeed = Prefs.cpuSpeed.read(prefs)
+                cpuLength = Prefs.cpuLength.read(prefs)
+                cpuWidth = Prefs.cpuWidth.read(prefs)
+                cpuBottom = Prefs.cpuBottom.read(prefs)
                 sweepEnabled = Prefs.sweepEnabled.read(prefs)
                 sweepColor = Prefs.sweepColor.read(prefs)
                 sweepSpeed = Prefs.sweepSpeed.read(prefs)

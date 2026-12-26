@@ -22,6 +22,7 @@ import eu.hxreborn.phdp.prefs.Prefs
 import eu.hxreborn.phdp.prefs.ScaleXy
 import eu.hxreborn.phdp.ui.SettingsUiState
 import eu.hxreborn.phdp.ui.SettingsViewModel
+import eu.hxreborn.phdp.ui.component.CpuModuleControls
 import eu.hxreborn.phdp.ui.component.SectionCard
 import eu.hxreborn.phdp.ui.component.SettingsScaffold
 import eu.hxreborn.phdp.ui.component.VerticalScrollbar
@@ -271,6 +272,84 @@ fun CalibrationScreen(
                                         decimalPlaces = 0,
                                         suffix = "dp",
                                         enabled = prefsState.pathMode,
+                                    )
+                                },
+                            ),
+                    )
+                }
+
+                preferenceCategory(
+                    key = "calibration_cpu_header",
+                    title = { Text(stringResource(R.string.group_cpu)) },
+                )
+
+                item(key = "calibration_cpu_section") {
+                    SectionCard(
+                        items =
+                            listOf(
+                                {
+                                    TogglePreferenceWithIcon(
+                                        value = prefsState.cpuEnabled,
+                                        onValueChange = { viewModel.savePref(Prefs.cpuEnabled, it) },
+                                        title = { Text(stringResource(R.string.pref_cpu_enabled_title)) },
+                                        summary = { Text(stringResource(R.string.pref_cpu_enabled_summary)) },
+                                    )
+                                },
+                                {
+                                    CpuModuleControls(
+                                        enabled = prefsState.cpuEnabled,
+                                        speed = prefsState.cpuSpeed,
+                                        onSpeedChange = { viewModel.savePref(Prefs.cpuSpeed, it) },
+                                    )
+                                },
+                                {
+                                    TogglePreferenceWithIcon(
+                                        value = prefsState.cpuLeft,
+                                        onValueChange = { viewModel.savePref(Prefs.cpuLeft, it) },
+                                        title = { Text(stringResource(R.string.pref_cpu_left_title)) },
+                                        summary = { Text(stringResource(R.string.pref_cpu_left_summary)) },
+                                    )
+                                },
+                                {
+                                    SliderPreferenceWithStepper(
+                                        value = prefsState.cpuLength,
+                                        onValueChange = { viewModel.savePref(Prefs.cpuLength, it) },
+                                        title = { Text(stringResource(R.string.pref_cpu_length_title)) },
+                                        valueRange = Prefs.cpuLength.range!!,
+                                        defaultValue = Prefs.cpuLength.default,
+                                        onReset = { viewModel.savePref(Prefs.cpuLength, Prefs.cpuLength.default) },
+                                        stepSize = 1f,
+                                        decimalPlaces = 0,
+                                        suffix = "dp",
+                                        enabled = prefsState.cpuEnabled,
+                                    )
+                                },
+                                {
+                                    SliderPreferenceWithStepper(
+                                        value = prefsState.cpuWidth,
+                                        onValueChange = { viewModel.savePref(Prefs.cpuWidth, it) },
+                                        title = { Text(stringResource(R.string.pref_cpu_width_title)) },
+                                        valueRange = Prefs.cpuWidth.range!!,
+                                        defaultValue = Prefs.cpuWidth.default,
+                                        onReset = { viewModel.savePref(Prefs.cpuWidth, Prefs.cpuWidth.default) },
+                                        stepSize = 1f,
+                                        decimalPlaces = 0,
+                                        suffix = "dp",
+                                        enabled = prefsState.cpuEnabled,
+                                    )
+                                },
+                                {
+                                    SliderPreferenceWithStepper(
+                                        value = prefsState.cpuBottom,
+                                        onValueChange = { viewModel.savePref(Prefs.cpuBottom, it) },
+                                        title = { Text(stringResource(R.string.pref_cpu_bottom_title)) },
+                                        valueRange = Prefs.cpuBottom.range!!,
+                                        defaultValue = Prefs.cpuBottom.default,
+                                        onReset = { viewModel.savePref(Prefs.cpuBottom, Prefs.cpuBottom.default) },
+                                        stepSize = 1f,
+                                        decimalPlaces = 0,
+                                        suffix = "dp",
+                                        enabled = prefsState.cpuEnabled,
                                     )
                                 },
                             ),
