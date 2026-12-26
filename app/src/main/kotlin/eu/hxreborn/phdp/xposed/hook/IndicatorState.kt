@@ -297,6 +297,10 @@ object IndicatorState {
         private set
 
     @Volatile
+    var notifyPulse = Prefs.notifyPulse.default
+        private set
+
+    @Volatile
     var cornerLeftW = Prefs.cornerLeftW.default
         private set
 
@@ -1173,6 +1177,10 @@ object IndicatorState {
                     sweepColor = Prefs.sweepColor.read(prefs)
                 }
 
+                Prefs.notifyPulse.key -> {
+                    notifyPulse = Prefs.notifyPulse.read(prefs)
+                }
+
                 Prefs.sweepSpeed.key -> {
                     sweepSpeed = Prefs.sweepSpeed.read(prefs)
                 }
@@ -1497,6 +1505,7 @@ object IndicatorState {
                 sweepEnabled = Prefs.sweepEnabled.read(prefs)
                 sweepColor = Prefs.sweepColor.read(prefs)
                 sweepSpeed = Prefs.sweepSpeed.read(prefs)
+                notifyPulse = Prefs.notifyPulse.read(prefs)
                 strokeCapStyle = Prefs.strokeCapStyle.read(prefs)
                 backgroundRingEnabled = Prefs.backgroundRingEnabled.read(prefs)
                 backgroundRingColor = Prefs.backgroundRingColor.read(prefs)

@@ -89,6 +89,7 @@ object Prefs {
     val pathMode = BoolPref("path_mode", false)
     val sweepEnabled = BoolPref("sweep_enabled", true)
     val sweepColor = IntPref("sweep_color", MaterialPalette.White)
+    val notifyPulse = BoolPref("notify_pulse", true)
     val sweepSpeed = FloatPref("sweep_speed", 1f, 0.25f..4f)
     val cornerLeftW = FloatPref("corner_left_w", 0f, 0f..80f)
     val cornerLeftH = FloatPref("corner_left_h", 0f, 0f..80f)
@@ -327,6 +328,7 @@ object Prefs {
             sweepEnabled,
             sweepColor,
             sweepSpeed,
+            notifyPulse,
             cornerLeftW,
             cornerLeftH,
             cornerRightW,
@@ -449,6 +451,7 @@ object Prefs {
             sweepEnabled.key,
             sweepColor.key,
             sweepSpeed.key,
+            notifyPulse.key,
             cornerLeftW.key,
             cornerLeftH.key,
             cornerRightW.key,

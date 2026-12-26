@@ -367,6 +367,14 @@ fun CalibrationScreen(
                             listOf(
                                 {
                                     TogglePreferenceWithIcon(
+                                        value = prefsState.notifyPulse,
+                                        onValueChange = { viewModel.savePref(Prefs.notifyPulse, it) },
+                                        title = { Text(stringResource(R.string.pref_notify_title)) },
+                                        summary = { Text(stringResource(R.string.pref_notify_summary)) },
+                                    )
+                                },
+                                {
+                                    TogglePreferenceWithIcon(
                                         value = prefsState.pathMode,
                                         onValueChange = {
                                             viewModel.savePref(Prefs.pathMode, it)

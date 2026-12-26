@@ -22,8 +22,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -74,6 +77,35 @@ private fun exportZip(context: Context): String =
         }
     }.getOrElse { "Export failed: ${it.message}" }
 
+private fun hasRoot(): Boolean =
+    runCatching {
+        val process = ProcessBuilder("su", "-c", "id").redirectErrorStream(true).start()
+        val output = process.inputStream.bufferedReader().readText()
+        process.waitFor() == 0 && output.contains("uid=0")
+    }.getOrDefault(false)
+
+@Composable
+private fun StatusLine(
+    name: String,
+    ok: Boolean?,
+    yes: String,
+    no: String,
+) {
+    val color =
+        when (ok) {
+            true -> Color(0xFF2E9E44)
+            false -> Color(0xFFE53935)
+            null -> Color.Gray
+        }
+    val state =
+        when (ok) {
+            true -> yes
+            false -> no
+            null -> "checking"
+        }
+    Text("\u25CF $name: $state", color = color)
+}
+
 @Composable
 fun CpuModuleControls(
     enabled: Boolean,
@@ -81,7 +113,11 @@ fun CpuModuleControls(
     onSpeedChange: (Int) -> Unit,
 ) {
     val context = LocalContext.current
-    val installed = remember(enabled) { moduleRunning() }
+    var check by remember { mutableStateOf(0) }
+    val installed = remember(enabled, check) { moduleRunning() }
+    var root by remember { mutableStateOf<Boolean?>(null) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { check++ }
+    LaunchedEffect(check) { root = withContext(Dispatchers.IO) { hasRoot() } }
     var message by remember { mutableStateOf("") }
     var showDialog by remember { mutableStateOf(false) }
 
@@ -99,7 +135,9 @@ fun CpuModuleControls(
         modifier = Modifier.fillMaxWidth().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(if (installed) "Module: running" else "Module: not installed")
+        StatusLine("Root access", root, "granted", "not granted")
+        StatusLine("Module", installed, "running", "not running")
+        TextButton(onClick = { check++ }) { Text("Check again") }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Fast", "Balanced", "Saver").forEachIndexed { index, label ->
                 FilterChip(

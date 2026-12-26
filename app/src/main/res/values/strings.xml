@@ -574,4 +574,6 @@
     <string name="pref_cpu_length_title">CPU line length</string>
     <string name="pref_cpu_width_title">CPU line thickness</string>
     <string name="pref_cpu_bottom_title">CPU line distance from bottom</string>
+    <string name="pref_notify_title">Notification animation</string>
+    <string name="pref_notify_summary">Notch line sweeps 3 times when a notification arrives</string>
 </resources>

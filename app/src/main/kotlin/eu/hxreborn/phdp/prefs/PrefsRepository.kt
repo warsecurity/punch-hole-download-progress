@@ -325,6 +325,7 @@ class PrefsRepositoryImpl(
             sweepEnabled = Prefs.sweepEnabled.read(this),
             sweepColor = Prefs.sweepColor.read(this),
             sweepSpeed = Prefs.sweepSpeed.read(this),
+            notifyPulse = Prefs.notifyPulse.read(this),
             cornerLeftW = Prefs.cornerLeftW.read(this),
             cornerLeftH = Prefs.cornerLeftH.read(this),
             cornerRightW = Prefs.cornerRightW.read(this),

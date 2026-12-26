@@ -123,6 +123,7 @@ data class AppPrefs(
     val sweepEnabled: Boolean = Prefs.sweepEnabled.default,
     val sweepColor: Int = Prefs.sweepColor.default,
     val sweepSpeed: Float = Prefs.sweepSpeed.default,
+    val notifyPulse: Boolean = Prefs.notifyPulse.default,
     val cornerLeftW: Float = Prefs.cornerLeftW.default,
     val cornerLeftH: Float = Prefs.cornerLeftH.default,
     val cornerRightW: Float = Prefs.cornerRightW.default,

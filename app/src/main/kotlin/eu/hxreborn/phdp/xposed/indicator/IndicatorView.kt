@@ -78,6 +78,49 @@ class IndicatorView(
     private var smoothProgress: Float = 0f
     private var progressAnim: ValueAnimator? = null
     private var sweepPhase = 0f
+    private var notifyListener: NotificationPulse? = null
+    private var notifyAnim: ValueAnimator? = null
+    private var notifyColors = NOTIFY_PRESETS[0]
+
+    private fun startNotifyPulse() {
+        if (!IndicatorState.notifyPulse || !IndicatorState.pathMode) return
+        if (notifyAnim != null || !ValueAnimator.areAnimatorsEnabled()) return
+        notifyColors = NOTIFY_PRESETS.filter { it != notifyColors }.random()
+        notifyAnim =
+            ValueAnimator.ofFloat(0f, 3f).apply {
+                duration = 3600L
+                interpolator = null
+                addUpdateListener { invalidate() }
+                start()
+            }
+        postDelayed({
+            notifyAnim?.cancel()
+            notifyAnim = null
+            invalidate()
+        }, 3600L)
+    }
+
+    private fun drawNotifyPulse(
+        canvas: Canvas,
+        value: Float,
+    ) {
+        scaledPath.computeBounds(arcBounds, true)
+        arcBounds.applyCalibration()
+        renderer.updateBounds(arcBounds)
+        val paint = Paint(backgroundRingPaint)
+        paint.shader = null
+        paint.color = notifyColors.second
+        renderer.drawFullRing(canvas, paint)
+        (renderer as? PathRingRenderer)?.drawSweep(
+            canvas,
+            1f,
+            value % 1f,
+            true,
+            notifyColors.first,
+            paint,
+        )
+    }
+
     private var sweepAnim: ValueAnimator? = null
 
     private fun sweepDurationMs(): Long =
@@ -648,6 +691,7 @@ class IndicatorView(
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         cpuLine = CpuLineView.attach(this)
+        notifyListener = NotificationPulse.attach(context) { startNotifyPulse() }
         log("IndicatorView: onAttachedToWindow()")
         IndicatorState.onHdrConfigChanged = { postInvalidate() }
         refreshFoldSlot()
@@ -663,6 +707,9 @@ class IndicatorView(
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
         cpuLine?.remove()
+        notifyListener?.detach()
+        notifyAnim?.cancel()
+        notifyAnim = null
         log("IndicatorView: onDetachedFromWindow()")
         unregisterHingeListener()
         animator.cancelAll()
@@ -840,6 +887,12 @@ class IndicatorView(
             return
         }
         if (isPowerSaveActive && IndicatorState.powerSaverMode == "disable") return
+
+        val pulse = notifyAnim
+        if (pulse != null && IndicatorState.pathMode) {
+            drawNotifyPulse(canvas, pulse.animatedValue as Float)
+            return
+        }
 
         if (IndicatorState.duoStatusBarMode && !animator.isGeometryPreviewActive) {
             updateHdrWindow(false)
@@ -1542,6 +1595,14 @@ class IndicatorView(
         }
 
     companion object {
+        private val NOTIFY_PRESETS =
+            listOf(
+                0xFFFFFFFF.toInt() to 0xFF2F8CFF.toInt(),
+                0xFFFFE600.toInt() to 0xFFAF2BBF.toInt(),
+                0xFF00F5D4.toInt() to 0xFF3A0CA3.toInt(),
+                0xFFFFFFFF.toInt() to 0xFFFF5400.toInt(),
+                0xFFB8FF00.toInt() to 0xFF006D5B.toInt(),
+            )
         private const val TYPE_SECURE_SYSTEM_OVERLAY = 2015
         private const val TYPE_NAVIGATION_BAR_PANEL = 2024
         private const val SYSTEM_FLAG_SHOW_FOR_ALL_USERS = 1 shl 4
