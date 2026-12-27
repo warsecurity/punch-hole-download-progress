@@ -121,6 +121,69 @@ class IndicatorView(
         )
     }
 
+    private var inCall = false
+    private var musicOn = false
+    private val effectPaintFx = Paint()
+
+    private val audioPoll =
+        object : Runnable {
+            override fun run() {
+                val audio = context.getSystemService(android.media.AudioManager::class.java)
+                val call = audio != null && audio.mode != android.media.AudioManager.MODE_NORMAL
+                val music = audio?.isMusicActive == true
+                if (call != inCall || music != musicOn) {
+                    inCall = call
+                    musicOn = music
+                    invalidate()
+                }
+                postDelayed(this, 500L)
+            }
+        }
+
+    private fun prepareFx(color: Int) {
+        scaledPath.computeBounds(arcBounds, true)
+        arcBounds.applyCalibration()
+        renderer.updateBounds(arcBounds)
+        effectPaintFx.set(backgroundRingPaint)
+        effectPaintFx.shader = null
+        effectPaintFx.color = color
+    }
+
+    private fun drawMovingFx(
+        canvas: Canvas,
+        random: Boolean,
+        color: Int,
+        speed: Float,
+    ) {
+        val duration = (1800f / speed.coerceIn(0.25f, 4f)).toLong()
+        val now = android.os.SystemClock.uptimeMillis()
+        val colors =
+            intArrayOf(
+                0xFFFF3B30.toInt(),
+                0xFFFF9F0A.toInt(),
+                0xFF22D63A.toInt(),
+                0xFF2F8CFF.toInt(),
+                0xFFBF5AF2.toInt(),
+                0xFF00E5FF.toInt(),
+                0xFFFF2D92.toInt(),
+            )
+        // One colour per sweep, picked from the sweep number
+        val pick = kotlin.random.Random(now / duration).nextInt(colors.size)
+        val main = if (random) colors[pick] else color
+        prepareFx((main and 0x00FFFFFF) or 0x55000000)
+        renderer.drawFullRing(canvas, effectPaintFx)
+        effectPaintFx.color = main
+        (renderer as? PathRingRenderer)?.drawSweep(
+            canvas,
+            1f,
+            (now % duration).toFloat() / duration,
+            true,
+            main,
+            effectPaintFx,
+        )
+        if (display?.state == android.view.Display.STATE_ON) postInvalidateOnAnimation()
+    }
+
     private var sweepAnim: ValueAnimator? = null
 
     private fun sweepDurationMs(): Long =
@@ -691,6 +754,7 @@ class IndicatorView(
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         cpuLine = CpuLineView.attach(this)
+        post(audioPoll)
         notifyListener = NotificationPulse.attach(context) { startNotifyPulse() }
         log("IndicatorView: onAttachedToWindow()")
         IndicatorState.onHdrConfigChanged = { postInvalidate() }
@@ -707,6 +771,7 @@ class IndicatorView(
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
         cpuLine?.remove()
+        removeCallbacks(audioPoll)
         notifyListener?.detach()
         notifyAnim?.cancel()
         notifyAnim = null
@@ -888,6 +953,16 @@ class IndicatorView(
         }
         if (isPowerSaveActive && IndicatorState.powerSaverMode == "disable") return
 
+        if (inCall && IndicatorState.callFx && IndicatorState.pathMode) {
+            drawMovingFx(
+                canvas,
+                IndicatorState.callRandom,
+                IndicatorState.callColor,
+                IndicatorState.callSpeed,
+            )
+            return
+        }
+
         val pulse = notifyAnim
         if (pulse != null && IndicatorState.pathMode) {
             drawNotifyPulse(canvas, pulse.animatedValue as Float)
@@ -932,7 +1007,19 @@ class IndicatorView(
         updateHdrWindow(IndicatorState.hdrEnabled && shouldDraw)
         if (!shouldDraw) {
             stopSweepAnimator()
-            drawIdleLine(canvas)
+            if (IndicatorState.pathMode && IndicatorState.musicFx && musicOn) {
+                drawMovingFx(
+                    canvas,
+                    IndicatorState.musicRandom,
+                    IndicatorState.musicColor,
+                    IndicatorState.musicSpeed,
+                )
+            } else if (IndicatorState.pathMode && IndicatorState.lightFx) {
+                prepareFx(IndicatorState.lightColor)
+                renderer.drawFullRing(canvas, effectPaintFx)
+            } else {
+                drawIdleLine(canvas)
+            }
             return
         }
 

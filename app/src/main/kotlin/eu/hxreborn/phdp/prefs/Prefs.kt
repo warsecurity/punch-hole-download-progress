@@ -91,6 +91,16 @@ object Prefs {
     val sweepColor = IntPref("sweep_color", MaterialPalette.White)
     val notifyPulse = BoolPref("notify_pulse", true)
     val sweepSpeed = FloatPref("sweep_speed", 1f, 0.25f..4f)
+    val musicFx = BoolPref("music_fx", false)
+    val musicRandom = BoolPref("music_random", true)
+    val musicColor = IntPref("music_color", 0xFF22D63A.toInt())
+    val musicSpeed = FloatPref("music_speed", 1f, 0.25f..4f)
+    val callFx = BoolPref("call_fx", false)
+    val callRandom = BoolPref("call_random", true)
+    val callColor = IntPref("call_color", 0xFFFF3B30.toInt())
+    val callSpeed = FloatPref("call_speed", 1.5f, 0.25f..4f)
+    val lightFx = BoolPref("light_fx", false)
+    val lightColor = IntPref("light_color", 0xFFFFFFFF.toInt())
     val cornerLeftW = FloatPref("corner_left_w", 0f, 0f..80f)
     val cornerLeftH = FloatPref("corner_left_h", 0f, 0f..80f)
     val cornerRightW = FloatPref("corner_right_w", 0f, 0f..80f)
@@ -328,6 +338,16 @@ object Prefs {
             sweepEnabled,
             sweepColor,
             sweepSpeed,
+            musicFx,
+            musicRandom,
+            musicColor,
+            musicSpeed,
+            callFx,
+            callRandom,
+            callColor,
+            callSpeed,
+            lightFx,
+            lightColor,
             notifyPulse,
             cornerLeftW,
             cornerLeftH,
@@ -451,6 +471,16 @@ object Prefs {
             sweepEnabled.key,
             sweepColor.key,
             sweepSpeed.key,
+            musicFx.key,
+            musicRandom.key,
+            musicColor.key,
+            musicSpeed.key,
+            callFx.key,
+            callRandom.key,
+            callColor.key,
+            callSpeed.key,
+            lightFx.key,
+            lightColor.key,
             notifyPulse.key,
             cornerLeftW.key,
             cornerLeftH.key,

@@ -293,6 +293,46 @@ object IndicatorState {
         private set
 
     @Volatile
+    var musicFx = Prefs.musicFx.default
+        private set
+
+    @Volatile
+    var musicRandom = Prefs.musicRandom.default
+        private set
+
+    @Volatile
+    var musicColor = Prefs.musicColor.default
+        private set
+
+    @Volatile
+    var musicSpeed = Prefs.musicSpeed.default
+        private set
+
+    @Volatile
+    var callFx = Prefs.callFx.default
+        private set
+
+    @Volatile
+    var callRandom = Prefs.callRandom.default
+        private set
+
+    @Volatile
+    var callColor = Prefs.callColor.default
+        private set
+
+    @Volatile
+    var callSpeed = Prefs.callSpeed.default
+        private set
+
+    @Volatile
+    var lightFx = Prefs.lightFx.default
+        private set
+
+    @Volatile
+    var lightColor = Prefs.lightColor.default
+        private set
+
+    @Volatile
     var sweepSpeed = Prefs.sweepSpeed.default
         private set
 
@@ -1181,6 +1221,46 @@ object IndicatorState {
                     notifyPulse = Prefs.notifyPulse.read(prefs)
                 }
 
+                Prefs.musicFx.key -> {
+                    musicFx = Prefs.musicFx.read(prefs)
+                }
+
+                Prefs.musicRandom.key -> {
+                    musicRandom = Prefs.musicRandom.read(prefs)
+                }
+
+                Prefs.musicColor.key -> {
+                    musicColor = Prefs.musicColor.read(prefs)
+                }
+
+                Prefs.musicSpeed.key -> {
+                    musicSpeed = Prefs.musicSpeed.read(prefs)
+                }
+
+                Prefs.callFx.key -> {
+                    callFx = Prefs.callFx.read(prefs)
+                }
+
+                Prefs.callRandom.key -> {
+                    callRandom = Prefs.callRandom.read(prefs)
+                }
+
+                Prefs.callColor.key -> {
+                    callColor = Prefs.callColor.read(prefs)
+                }
+
+                Prefs.callSpeed.key -> {
+                    callSpeed = Prefs.callSpeed.read(prefs)
+                }
+
+                Prefs.lightFx.key -> {
+                    lightFx = Prefs.lightFx.read(prefs)
+                }
+
+                Prefs.lightColor.key -> {
+                    lightColor = Prefs.lightColor.read(prefs)
+                }
+
                 Prefs.sweepSpeed.key -> {
                     sweepSpeed = Prefs.sweepSpeed.read(prefs)
                 }
@@ -1505,6 +1585,16 @@ object IndicatorState {
                 sweepEnabled = Prefs.sweepEnabled.read(prefs)
                 sweepColor = Prefs.sweepColor.read(prefs)
                 sweepSpeed = Prefs.sweepSpeed.read(prefs)
+                musicFx = Prefs.musicFx.read(prefs)
+                musicRandom = Prefs.musicRandom.read(prefs)
+                musicColor = Prefs.musicColor.read(prefs)
+                musicSpeed = Prefs.musicSpeed.read(prefs)
+                callFx = Prefs.callFx.read(prefs)
+                callRandom = Prefs.callRandom.read(prefs)
+                callColor = Prefs.callColor.read(prefs)
+                callSpeed = Prefs.callSpeed.read(prefs)
+                lightFx = Prefs.lightFx.read(prefs)
+                lightColor = Prefs.lightColor.read(prefs)
                 notifyPulse = Prefs.notifyPulse.read(prefs)
                 strokeCapStyle = Prefs.strokeCapStyle.read(prefs)
                 backgroundRingEnabled = Prefs.backgroundRingEnabled.read(prefs)

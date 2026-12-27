@@ -23,6 +23,7 @@ import eu.hxreborn.phdp.prefs.ScaleXy
 import eu.hxreborn.phdp.ui.SettingsUiState
 import eu.hxreborn.phdp.ui.SettingsViewModel
 import eu.hxreborn.phdp.ui.component.CpuModuleControls
+import eu.hxreborn.phdp.ui.component.EffectsSection
 import eu.hxreborn.phdp.ui.component.SectionCard
 import eu.hxreborn.phdp.ui.component.SettingsScaffold
 import eu.hxreborn.phdp.ui.component.VerticalScrollbar
@@ -276,6 +277,15 @@ fun CalibrationScreen(
                                 },
                             ),
                     )
+                }
+
+                preferenceCategory(
+                    key = "calibration_effects_header",
+                    title = { Text("Line effects (notch mode)") },
+                )
+
+                item(key = "calibration_effects_section") {
+                    EffectsSection(prefsState, viewModel)
                 }
 
                 preferenceCategory(
