@@ -1,7 +1,6 @@
 package eu.hxreborn.phdp.xposed.indicator
 
 import android.content.Context
-import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.PixelFormat
@@ -41,8 +40,7 @@ class CpuLineView private constructor(
     private fun refresh() {
         val on = IndicatorState.cpuEnabled
         if (!on) failed = false
-        val portrait = resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
-        val show = on && portrait && host.display?.state == Display.STATE_ON
+        val show = on && host.display?.state == Display.STATE_ON
         visibility = if (show) VISIBLE else GONE
         if (!show) {
             stop()
@@ -52,7 +50,8 @@ class CpuLineView private constructor(
         val side = if (IndicatorState.cpuLeft) Gravity.LEFT else Gravity.RIGHT
         val g = Gravity.BOTTOM or side
         val w = (IndicatorState.cpuWidth * dp).toInt().coerceAtLeast(1)
-        val h = (IndicatorState.cpuLength * dp).toInt().coerceAtLeast(1)
+        val maxH = (resources.displayMetrics.heightPixels * 0.8f).toInt()
+        val h = ((IndicatorState.cpuLength * dp).toInt().coerceAtLeast(1)).coerceAtMost(maxH)
         val y = (IndicatorState.cpuBottom * dp).toInt()
         if (params.gravity != g || params.width != w || params.height != h || params.y != y) {
             params.gravity = g
