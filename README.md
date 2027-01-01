@@ -85,7 +85,7 @@ Credit: based on [hxreborn/punch-hole-download-progress](https://github.com/hxre
 
 1. Download the APK:
 
-   <a href="https://github.com/warsecurity/punch-hole-download-progress/releases/download/2.0/phdp-v2.12.1-release.apk"><img src=".github/assets/badge_github.png" height="60" alt="Download APK from GitHub" /></a>
+   <a href="https://github.com/warsecurity/punch-hole-download-progress/releases/download/3/phdp-v2.12.1-release.apk"><img src=".github/assets/badge_github.png" height="60" alt="Download APK from GitHub" /></a>
 
 2. Install and enable the module in your Xposed manager.
 3. Scope to `com.android.systemui`
